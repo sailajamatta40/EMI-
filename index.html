@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EMI Calculator</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<button id="theme-toggle" onclick="toggleTheme()">
+🌙
+</button>
+
+
+
+<div class="container">
+
+
+<h1>EMI Calculator</h1>
+
+<p>Calculate your loan EMI instantly</p>
+
+
+
+
+<div class="input-group">
+
+<label>Loan Amount (₹)</label>
+
+<div class="control">
+
+<button onclick="changeValue('loanAmount',-10000)">−</button>
+
+<input 
+type="text"
+id="loanAmount"
+value="5,00,000"
+oninput="formatNumber(this)">
+
+<button onclick="changeValue('loanAmount',10000)">+</button>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="input-group">
+
+<label>Interest Rate (%)</label>
+
+<div class="control">
+
+<button onclick="changeValue('interestRate',-0.1)">−</button>
+
+
+<input 
+type="number"
+id="interestRate"
+value="8.5"
+step="0.01">
+
+
+<button onclick="changeValue('interestRate',0.1)">+</button>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="input-group">
+
+<label>Loan Tenure (Years)</label>
+
+<div class="control">
+
+
+<button onclick="changeValue('loanTenure',-1)">−</button>
+
+
+<input 
+type="number"
+id="loanTenure"
+value="5">
+
+
+<button onclick="changeValue('loanTenure',1)">+</button>
+
+
+</div>
+
+</div>
+
+
+
+
+
+<button class="calculate" onclick="calculateEMI()">
+
+Calculate EMI
+
+</button>
+
+
+
+
+
+<div class="result">
+
+
+<div class="card">
+
+<h3>Monthly EMI</h3>
+
+<h2 id="emi">₹0</h2>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Total Interest</h3>
+
+<h2 id="interest">₹0</h2>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Total Payment</h3>
+
+<h2 id="total">₹0</h2>
+
+</div>
+
+
+
+
+<button class="download" onclick="downloadReport()">
+
+📄 Download EMI Report
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
